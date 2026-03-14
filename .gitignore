@@ -1,0 +1,9 @@
+mlruns
+artifacts
+.venv
+__pycache__/
+*.py[codz]
+*$py.class
+*.sqlite
+*.db
+*.egg-info

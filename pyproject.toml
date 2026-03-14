@@ -1,0 +1,43 @@
+[project]
+name = "lab4-mlflow-training"
+version = "0.1.0"
+description = "Lab 4: MLflow-first multi-model regression"
+requires-python = ">=3.11"
+dependencies = [
+  "mlflow>=2.14",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pip>=26.0.1",
+  "pydantic>=2.12.5",
+  "scikit-learn>=1.5",
+  "scipy>=1.13",
+  "setuptools>=82.0.1",
+  "skops>=0.13.0",
+  "xgboost>=1.7.6",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true  # Only use this index for packages that explicitly ask for it
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.6",
+]
